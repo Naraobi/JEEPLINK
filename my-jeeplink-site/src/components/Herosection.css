@@ -1,0 +1,33 @@
+/* ── Hero Section ── */
+main { padding: 20px 60px; }
+.hero-container { background: linear-gradient(135deg, #1246C2 0%, #0B2F7A 100%); border-radius: 100px; padding: 80px; }
+.hero-content { display: flex; align-items: center; justify-content: space-between; gap: 80px; }
+.text-content { flex: 1; color: #FFFFFF; }
+.text-content h1 { font-size: 56px; line-height: 1.6; margin-bottom: 24px; font-weight: 700; }
+.text-content p { font-size: 25px; line-height: 1.6; opacity: 0.95; max-width: 500px; }
+.image-content { flex: 1; display: flex; justify-content: flex-end; align-items: center; }
+.image-content img { width: 100%; max-width: 700px; height: auto; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+
+/* ── Large Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+    main { padding: 20px 30px; }
+    .hero-container { padding: 40px; }
+    .text-content h1 { font-size: 42px; }
+}
+
+/* ── Tablet (≤ 768px) ── */
+@media (max-width: 768px) {
+    .hero-content { flex-direction: column; gap: 40px; }
+    .image-content { justify-content: center; }
+    .text-content h1 { font-size: 36px; }
+    .text-content p { font-size: 16px; }
+    .hero-container { padding: 30px; border-radius: 30px; }
+}
+
+/* ── Mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+    main { padding: 15px 20px; }
+    .text-content h1 { font-size: 28px; }
+    .text-content p { font-size: 15px; }
+    .hero-container { padding: 20px; }
+}

@@ -1,0 +1,79 @@
+/* ── Search Section ── */
+.search-section { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; margin: 30px; }
+.search-section h1 { font-size: 52px; line-height: 1.5; font-weight: 700; max-width: 750px; text-align: center; color: #111A32; }
+.search-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 2px solid #C4C4C4; border-radius: 22px; width: 100%; max-width: 600px; margin: 60px 0; }
+.search-bar input { border: none; outline: none; background: transparent; font-size: 26px; flex: 1; padding: 0px; }
+.search-bar button { background-color: #1652F0; color: white; border: none; padding: 10px 28px; font-size: 18px; border-radius: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.search-bar button:hover { background-color: #1f4fbf; }
+
+/* ── Large Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+    .search-section h1 { font-size: 32px; }
+}
+
+/* ── Tablet (≤ 768px) ── */
+@media (max-width: 768px) {
+    .search-section { padding: 40px 20px; }
+    .search-section h1 { font-size: 28px; }
+    .search-bar { max-width: 100%; }
+}
+
+/* ── Mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+    .search-section h1 { font-size: 22px; }
+    .search-bar { flex-direction: column; gap: 10px; align-items: stretch; }
+    .search-bar input { font-size: 16px; padding: 8px; }
+    .search-bar button { width: 100%; padding: 12px; font-size: 15px; }
+}
+
+/* ── Dropdown (new — does not affect any existing styles above) ── */
+.search-section { position: relative; }
+
+.search-dropdown {
+  position: absolute;
+  top: 82%;  /* sits just below the search-bar */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 600px;
+  background: #ffffff;
+  border: 2px solid #C4C4C4;
+  border-top: none;
+  border-radius: 0 0 22px 22px;  /* matches .search-bar border-radius on bottom */
+  list-style: none;
+  margin: 0;
+  padding: 1px 0;
+  z-index: 999;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+}
+
+.search-dropdown__item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.search-dropdown__item:hover,
+.search-dropdown__item--active {
+  background: #f0f4ff;
+}
+
+.search-dropdown__name {
+  font-size: 18px;
+  color: #111A32;
+  font-weight: 500;
+}
+
+.search-dropdown__address {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.search-dropdown__loading {
+  padding: 12px 18px;
+  font-size: 16px;
+  color: #9ca3af;
+}

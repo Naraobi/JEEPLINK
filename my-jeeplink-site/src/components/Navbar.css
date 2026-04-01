@@ -1,0 +1,176 @@
+/* ── Navigation ── */
+nav { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 20px 60px; 
+    background-color: #F8F7F4;
+}
+
+/* Logo */
+nav .logo .logo-link { display: flex; align-items: center; gap: 10px; }
+nav .logo .logo-link img { width: 120px; height: auto; }
+nav .logo .logo-link p { font-size: 28px; color: #1246C2; font-weight: bold; margin: 0; }
+
+/* Nav links */
+.nav-links { display: flex; gap: 50px; align-items: center; }
+
+nav a { text-decoration: none; color: #9EA1A8; font-size: 17px; font-weight: 500; transition: color 0.3s ease; }
+nav a:hover { color: #000000; }
+
+/* Active + hover underline — gradient with border-radius */
+.nav-links a {
+    position: relative;
+    padding-bottom: 6px;
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1246C2 0%, #09215C 100%);
+    transition: width 0.3s ease;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+.nav-links a.active { color: #000000; }
+
+/* ── Auth Buttons ── */
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.signup-btn {
+    padding: 10px 28px;
+    border: 1px solid #1652F0;
+    border-radius: 12px;
+    background-color: transparent;
+    color: #06236A;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.signup-btn:hover {
+    background-color: #1246C2;
+    color: #FFFFFF;
+}
+
+.login-btn {
+    padding: 10px 28px;
+    background-color: #1652F0;
+    border: 1px solid #1652F0;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.login-btn:hover {
+    background-color: #0B2F7A;
+    border-color: #0B2F7A;
+}
+/* ── Avatar Button ── */
+.avatar-wrapper {
+  position: relative;
+}
+
+.avatar-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #1652F0;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+.avatar-btn:hover {
+  background-color: #0B2F7A;
+}
+
+/* ── Dropdown ── */
+.avatar-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  min-width: 180px;
+  z-index: 999;
+  overflow: hidden;
+  animation: dropdownFade 0.15s ease;
+}
+
+
+
+.avatar-dropdown-name {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1246C2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.avatar-dropdown-divider {
+  border: none;
+  border-top: 1px solid #f0f0f0;
+  margin: 0;
+}
+
+.avatar-dropdown-logout {
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #CE1126;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.avatar-dropdown-logout:hover {
+  background-color: #fff0f0;
+}
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+/* ── Large Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+    nav { padding: 20px 30px; }
+}
+
+/* ── Tablet (≤ 768px) ── */
+@media (max-width: 768px) {
+    nav { flex-wrap: wrap; gap: 20px; }
+    .nav-links { gap: 20px; font-size: 14px; }
+    .nav-auth { gap: 8px; }
+    .signup-btn, .login-btn { padding: 8px 18px; font-size: 14px; }
+}
+
+/* ── Mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+    nav { padding: 15px 20px; }
+    nav .logo .logo-link p { font-size: 22px; }
+    .nav-links { width: 100%; justify-content: space-around; }
+    .nav-auth { width: 100%; justify-content: center; }
+}

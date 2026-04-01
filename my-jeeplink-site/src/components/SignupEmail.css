@@ -1,0 +1,343 @@
+/* ══════════════════════════════════════
+   SignupEmail Page  –  SignupEmail.css
+══════════════════════════════════════ */
+
+/* ── Page shell ── */
+.signup-email-page {
+  display: flex;
+  min-height: 100vh;
+  background-color: #ffffff;
+  align-items: stretch;
+}
+
+/* ══════════════════════════════════════
+   LEFT PANEL  (form)
+══════════════════════════════════════ */
+.se-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 48px;
+  background-color: #ffffff;
+}
+
+.se-form-wrapper {
+  width: 100%;
+  max-width: 380px;
+}
+
+.se-title {
+  font-size: 42px;
+  font-weight: 550;
+  color: #111A32;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.se-subtitle {
+  font-size: 16px;
+  color: #000000;
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+/* ── Form ── */
+.se-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Name row (Last Name + First Name side by side) ── */
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.field-group input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #0d1b2a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.field-group input::placeholder { color: #9ca3af; }
+
+.field-group input:focus {
+  border-color: #1652f0;
+  box-shadow: 0 0 0 3px rgba(22, 82, 240, 0.1);
+}
+
+/* Password wrapper */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 44px;
+}
+/* Hide default browser eye icon for password fields (especially in Edge) */
+.password-wrapper input::-ms-reveal,
+.password-wrapper input::-ms-clear {
+  display: none;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+.toggle-pw:hover { color: #374151; }
+
+/* ── Strength bar ── */
+.strength-bar-track {
+  width: 100%;
+  height: 5px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.strength-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+/* Widths & colours per score */
+.strength-bar-fill.weak   { width: 33%;  background: #D62C01; }
+.strength-bar-fill.fair   { width: 66%;  background: #FAAE16; }
+.strength-bar-fill.strong { width: 100%; background: #498200; }
+
+/* ── Checklist ── */
+.strength-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.strength-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.strength-checklist li.pass { color: #498200; }
+.strength-checklist li.fail { color: #4C4A53; }
+
+.check-icon {
+  font-size: 14px;
+  font-weight: 700;
+  width: 16px;
+  text-align: center;
+}
+
+/* ── Terms checkbox ── */
+.terms-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4C4A53;
+  cursor: pointer;
+  user-select: none;
+  margin-top: 4px;
+}
+
+.terms-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #1652f0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-links {
+  color: #1246C2;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.terms-links:hover { color: #0b2f7a; }
+
+/* ── Sign Up button ── */
+.btn-signup {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: background 0.25s ease, transform 0.15s ease, opacity 0.2s;
+  margin-top: 2px;
+}
+
+.btn-signup.active {
+  background: #1652f0;
+  color: #ffffff;
+}
+.btn-signup.active:hover {
+  background: #0b3ac4;
+  transform: translateY(-1px);
+}
+.btn-signup.active:active { transform: translateY(0); }
+
+.btn-signup.disabled {
+  background: #a5b4fc;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* ══════════════════════════════════════
+   RIGHT PANEL  (layered jeepney images)
+══════════════════════════════════════ */
+.se-right {
+  position: relative;
+  flex: 0 0 50%;
+  max-width: 1000px;
+  border-radius: 20px;
+  margin: 24px 24px 24px 0;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Layer 1 — raw jeepney photo */
+.right-img-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+/* Layer 2 — blue tint image */
+.right-img-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 2;
+}
+
+/* Brand */
+.right-brand {
+  position: absolute;
+  top: 32px;
+  left: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 3;
+}
+
+.rights-logo {
+  width: 160px;
+  height: 160px;
+  border-radius: 12px;
+}
+
+.right-brands-name {
+  font-size: 33px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Headline */
+.right-headline {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  z-index: 3;
+  font-size: 60px;
+  font-weight: 520;
+  color: #ffffff;
+  line-height: 1.15;
+  margin: 0;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .se-right { flex: 0 0 46%; margin: 20px 20px 20px 0; }
+  .se-left  { padding: 48px 32px; }
+}
+
+@media (max-width: 720px) {
+  .signup-email-page { flex-direction: column-reverse; }
+
+  .se-right {
+    flex: none;
+    width: calc(100% - 40px);
+    max-width: 100%;
+    height: 220px;
+    border-radius: 0 0 20px 20px;
+    margin: 0 20px 0 20px;
+  }
+
+  .right-brand  { top: 20px; left: 24px; }
+  .right-logo   { width: 44px; height: 44px; }
+  .right-brand-name { font-size: 18px; }
+  .right-headline { bottom: 20px; left: 24px; font-size: 1.8rem; }
+
+  .se-left {
+    border-radius: 20px 20px 0 0;
+    padding: 36px 24px 28px;
+    margin: 0 20px;
+  }
+
+  /* Stack name fields on small screens */
+  .name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .se-title  { font-size: 2rem; }
+  .se-left   { padding: 28px 16px 24px; margin: 0 12px; }
+  .se-right  { width: calc(100% - 24px); margin: 0 12px; }
+}

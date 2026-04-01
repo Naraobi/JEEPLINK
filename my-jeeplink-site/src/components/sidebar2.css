@@ -1,0 +1,449 @@
+/* ── Wrapper — sits as a full replacement of sidebar 1 ── */
+.s2-wrap {
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+  height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 16px rgba(0,0,0,0.10);
+  z-index: 100;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  animation: s2SlideIn 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes s2SlideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Top bar — matches sidebar 1 header exactly ── */
+.s2-topbar {
+  background: linear-gradient(135deg, #1246C2 0%, #0B2F7A 100%);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.s2-back {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.s2-back:hover { background: rgba(255,255,255,0.28); }
+
+.s2logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.s2-brand {
+  font-size: 25px;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* ── Scrollable body ── */
+.s2-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 0 32px;
+}
+
+.s2-body::-webkit-scrollbar { width: 4px; }
+.s2-body::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 4px; }
+
+/* ── Route title block ── */
+.s2-title-block {
+  padding: 20px 20px 4px;
+}
+
+.s2-route-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0B2F7A;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.s2-route-desc {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.s2-route-desc span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Main card ── */
+.s2-card {
+  margin: 20px 16px 0;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #f0f0f0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.s2-card-title {
+  padding: 20px 16px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+
+}
+
+/* ── Fare block ── */
+.s2-fare-block {
+  margin: 0 18px;
+  width:86%;
+  background-color: #1246C210;
+  border-radius: 10px;
+  border: 1px;
+  padding: 10px 16px 14px;
+}
+
+.s2-fare-label {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.s2-fare-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.s2-fare-amount {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1246C2;
+  font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.s2-peso {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.s2-fare-icon {
+  width: 40px;
+  height: 40px;
+  background: #eef2ff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1246C2;
+}
+
+.s2-fare-distance {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* ── Divider ── */
+.s2-divider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 0 16px;
+}
+
+/* ── Section label ── */
+.s2-section-label {
+  padding: 25px 16px 8px;
+  font-size: 14px;
+  color: #334155;
+}
+
+/* ── Type toggle ── */
+.s2-type-row {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px 14px;
+}
+
+.s2-type-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1.6px solid #e5e7eb;
+  background: #2C52AA05;
+  color: #6b7280;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.s2-type-btn:hover { border-color: #1246C2; color: #1246C2; }
+
+.s2-type-btn.active {
+  border-color: #2C52AA;
+  color: #475569;
+  box-shadow: 0 3px 10px rgba(18,70,194,0.25);
+}
+
+/* ── Discount row ── */
+.s2-discount-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 14px;
+}
+
+.s2-discount-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s2-discount-icon {
+  width: 34px;
+  height: 34px;
+  background: #FACC1520;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1246C2;
+  flex-shrink: 0;
+}
+.s2-discount-icon  img{
+width: 20px;
+height: 20px;
+border-radius: none;
+}
+
+.s2-discount-title {
+  max-width: 70px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1f36;
+}
+
+.s2-discount-sub {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+/* ── Toggle switch ── */
+.s2-toggle {
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: #d1d5db;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.s2-toggle.on { background: #1246C2; }
+
+.s2-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  display: block;
+}
+
+.s2-toggle.on .s2-toggle-thumb { transform: translateX(20px); }
+
+/* ── Fare breakdown ── */
+.s2-breakdown {
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.s2-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.s2-breakdown-row span:last-child { font-weight: 600; color: #374151; }
+
+.s2-breakdown-row.total {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 8px;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1f36;
+}
+
+.s2-breakdown-row.total span:last-child { color: #1246C2; }
+
+/* ── Stops section ── */
+.s2-stops-section {
+  margin: 35px 16px 0;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #f0f0f0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+  padding: 14px 16px 16px;
+}
+
+.s2-stops-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.s2-stops-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1f36;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.s2-stops-badge {
+  background: #eef2ff;
+  color: #1246C2;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ── Stop items ── */
+.s2-stops-list { display: flex; flex-direction: column; }
+
+.s2-stop {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.s2-stop-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 16px;
+  flex-shrink: 0;
+}
+
+.s2-stop-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  background: white;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.s2-stop-dot.first {
+  border-color: #1246C2;
+  background: #1246C2;
+  width: 14px;
+  height: 14px;
+}
+
+.s2-stop-dot.last {
+  border-color: #e53e3e;
+  background: #e53e3e;
+  width: 14px;
+  height: 14px;
+}
+
+.s2-stop-line {
+  width: 2px;
+  flex: 1;
+  min-height: 12px;
+  background: #e5e7eb;
+  margin: 3px 0;
+}
+
+.s2-stop-content {
+  padding-bottom: 12px;
+  flex: 1;
+}
+
+.s2-stop:last-child .s2-stop-content { padding-bottom: 0; }
+
+.s2-stop-name {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.3;
+}
+
+.s2-stop-name.bold {
+  font-weight: 700;
+  color: #0B2F7A;
+}
+
+.s2-stop-km {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+
+/* ── Back button override ── */
+.s2-back {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+.s2-back:hover { color: #fff; background: rgba(255,255,255,0.12); }
+.s2-topbar { padding: 5px; }
+.s2-logo { width: 120px; height: 120px; }
+.s2-brand { font-size: 28px; font-weight: 500; }

@@ -1,0 +1,264 @@
+/* ══════════════════════════════════════
+   Signup Page  –  Signup.css
+══════════════════════════════════════ */
+
+/* ── Page shell ── */
+.signup-page {
+  display: flex;
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #ffffff;
+  align-items: stretch;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════
+   LEFT PANEL  (form)
+══════════════════════════════════════ */
+.signup-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 48px;
+  background-color: #ffffff;
+  min-width: 0;
+}
+
+.signup-form-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+.signup-title {
+  font-size: 42px;
+  font-weight: 600;
+  color: #0d1b2a;
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.signup-subtitle {
+  font-size: 16px;
+  color: #000000;
+  margin: 0 0 60px;
+  line-height: 1.6;
+  max-width: 500px;
+ 
+}
+
+/* ── Action buttons block ── */
+.signup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Continue with email */
+.btn-email {
+  width: 100%;
+  padding: 14px;
+  background: #1652f0;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+.btn-email:hover {
+  background: #0b3ac4;
+  transform: translateY(-1px);
+}
+.btn-email:active { transform: translateY(0); }
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+/* Continue with Google */
+.btn-google {
+  width: 100%;
+  padding: 13px;
+  background: #ffffff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.btn-google:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+}
+.btn-google:active { transform: translateY(0); }
+
+/* Login prompt */
+.login-prompt {
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+  margin: 4px 0 0;
+}
+
+.login-link {
+  color: #1652f0;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.login-link:hover { color: #0b2f7a; }
+
+/* ══════════════════════════════════════
+   RIGHT PANEL  (layered jeepney images)
+══════════════════════════════════════ */
+.signup-right {
+  position: relative;
+  flex: 0 0 50%;
+  max-width: 1000px;
+  border-radius: 20px;
+  margin: 24px 24px 24px 0;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Layer 1: raw jeepney photo ── */
+.right-img-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+/* ── Layer 2: blue rectangle / tint image ── */
+.right-img-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 2;
+}
+
+/* ── Brand row (top-left) ── */
+.right-brand {
+  position: absolute;
+  top: 32px;
+  left: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 3;
+}
+
+.righting-logo {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.rights-brand-name {
+  font-size: 32px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ── "Let's Get Started!" headline — perfectly centered ── */
+.right-headline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  margin: 0;
+  font-size: 60px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.15;
+
+  text-align: center;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+
+  max-width: 70%;   /* keeps text inside image */
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .signup-right {
+    flex: 0 0 calc(46% - 40px);
+    width: calc(46% - 40px);
+    max-width: calc(46% - 40px);
+    margin: 20px 20px 20px 0;
+  }
+  .signup-left { padding: 48px 32px; }
+}
+
+/* Small tablet / large mobile – stack vertically */
+@media (max-width: 720px) {
+  .signup-page { flex-direction: column-reverse; }
+
+  .signup-right {
+    flex: none;
+    width: calc(100% - 40px);
+    max-width: calc(100% - 40px);
+    min-height: 240px;
+    height: 240px;
+    border-radius: 0 0 20px 20px;
+    margin: 0 20px 0 20px;
+  }
+
+  .right-brand { top: 20px; left: 24px; }
+  .right-logo { width: 40px; height: 40px; }
+  .right-brand-name { font-size: 20px; }
+  .right-headline { font-size: 2rem; }
+
+  .signup-left {
+    border-radius: 20px 20px 0 0;
+    padding: 40px 24px 32px;
+    margin: 0 20px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .signup-title { font-size: 2rem; }
+  .signup-left { padding: 32px 18px 28px; margin: 0 12px; }
+  .signup-right {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    margin: 0 12px;
+  }
+}

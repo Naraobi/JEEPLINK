@@ -1,0 +1,103 @@
+/* ── Phone Section ── */
+.phone-section {
+    position: relative;
+    width: 100%;
+    padding: 0px 80px 0px;
+}
+
+/* blueframe.png — anchored to the bottom as the blue background image */
+.phone-bg-image {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    object-fit: cover;
+    object-position: center bottom;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+/* Inner layout: text left, phones right */
+.phone-section-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 30%;
+}
+
+/* Left column — heading + Google Play */
+.phone-text-col {
+    flex: 0 0 auto;
+    padding-bottom: 80px;
+}
+
+.phone-heading {
+    font-size: 52px;
+    line-height: 1.25;
+    color: #FFFFFF;
+    margin-bottom: 36px;
+}
+
+/* "Own" — italic + orange */
+.phone-heading em {
+    font-style: italic;
+    color: #F5A623;
+}
+
+.google-play-btn { display: inline-block; transition: transform 0.3s ease; }
+.google-play-btn img { height: 62px; width: auto; }
+.google-play-btn:hover { transform: scale(1.06); }
+
+/* Right column — phones image */
+.phone-container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+.phones-image {
+    width: 160%;
+    max-width: 1500px;
+    height: 160%;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.30));
+    display: block;
+    transition: transform 0.3s ease;
+}
+.phones-image:hover { transform: translateY(-8px); }
+
+/* ── Large Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+    .phone-section { padding: 50px 40px 0; }
+    .phone-heading { font-size: 40px; }
+    .phones-image { max-width: 560px; }
+    .phone-bg-image { height: 58%; }
+}
+
+/* ── Tablet (≤ 768px) ── */
+@media (max-width: 768px) {
+    .phone-section { padding: 40px 30px 0; }
+    .phone-section-inner { flex-direction: column; align-items: center; gap: 20px; }
+    .phone-text-col { padding-bottom: 0; text-align: center; }
+    .phone-heading { font-size: 34px; }
+    .phone-container { justify-content: center; width: 100%; }
+    .phones-image { max-width: 480px; }
+    .phone-bg-image { height: 52%; }
+}
+
+/* ── Mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+    .phone-section { padding: 30px 20px 0; }
+    .phone-heading { font-size: 28px; }
+    .google-play-btn img { height: 52px; }
+    .phones-image { max-width: 100%; width: 95%; }
+    .phone-bg-image { height: 48%; }
+}

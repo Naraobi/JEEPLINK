@@ -1,0 +1,191 @@
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+.al-root {
+  margin: 0;
+  padding: 0;
+  width: 100%;  
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, #103EAD 0%, #071947 100%);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fff;
+}
+
+html.no-scroll,
+body.no-scroll {
+  overflow: hidden;
+  height: 100%;
+}
+
+/* ── OVERLAY ── */
+.al-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #103EAD, #071947);
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: transform 1.6s cubic-bezier(0.2, 0.9, 0.2, 1),
+              opacity 1.6s ease;
+}
+
+.al-overlay.slide {
+  transform: translateX(-100%);
+}
+
+.overlay-top,
+.overlay-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: transparent;
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1);
+  will-change: transform;
+}
+.overlay-top    { top: 0;   bottom: 50%; transform: translateY(0%); }
+.overlay-bottom { top: 50%; bottom: 0;   transform: translateY(0%); }
+
+/* ── SPLASH CONTENT ── */
+.splash-container {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  will-change: transform;
+}
+
+.splash-logo {
+  width: min(60vw, 420px);
+  max-width: 100%;
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;
+  transition: transform 1.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.al-overlay.slide .splash-logo {
+  transform: translateX(-120%) scale(0.62);
+}
+
+.app-name {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  transform: scale(0);
+  opacity: 0;
+  animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards;
+  transition: transform 1.6s cubic-bezier(0.2, 0.9, 0.2, 1),
+              opacity 1.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.al-overlay.slide .app-name {
+  transform: translateX(120%) scale(1);
+  opacity: 0;
+}
+
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ── LOGIN FORM ── */
+.login-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 1.6s cubic-bezier(0.2, 0.9, 0.2, 1),
+              opacity 1.6s ease;
+}
+.login-form.revealed {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.login-form form {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(3, 10, 31, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.login-form form img {
+  display: block;
+  margin: 0 auto 16px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.login-form h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.login-form label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #e6f0ff;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  color: #fff;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.login-form input:focus {
+  box-shadow: 0 0 0 3px rgba(16, 62, 173, 0.18);
+  border-color: rgba(16, 62, 173, 0.6);
+}
+
+.login-form button {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, #1E6CF0, #103EAD);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.login-form button:hover { opacity: 0.95; }
+
+.login-message {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 600;
+  color: #ffcfcf;
+}

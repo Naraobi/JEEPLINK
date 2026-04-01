@@ -1,0 +1,123 @@
+.map-container {
+  flex: 1;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.map-view {
+  width: 100%;
+  height: 100%;
+}
+
+/* Override Leaflet tiles to gray using CSS filter */
+.map-view .leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.88) brightness(1.05);
+}
+
+/* Zoom controls */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--shadow-md) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 18px !important;
+  color: var(--text-primary) !important;
+  background: var(--bg-white) !important;
+  border: none !important;
+  font-family: var(--font-heading) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--bg-hover) !important;
+}
+
+.leaflet-control-zoom-in {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* Attribution */
+.leaflet-control-attribution {
+  font-family: var(--font-body) !important;
+  font-size: 10px !important;
+  border-radius: 6px 0 0 0 !important;
+  background: rgba(255,255,255,0.85) !important;
+  backdrop-filter: blur(4px);
+}
+/* Attribution — hidden */
+/* Custom locate button */
+.map-locate-btn {
+  position: absolute;
+  bottom: 60px;
+  right: 10px;
+  z-index: 1000;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-white);
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--accent-blue);
+  transition: background 0.15s;
+}
+
+.map-locate-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* Route info tooltip */
+.route-info-panel {
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--bg-white);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-md);
+  z-index: 500;
+  min-width: 180px;
+  border: 1.5px solid var(--border);
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.route-info-panel__code {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin-bottom: 2px;
+}
+
+.route-info-panel__desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.route-info-panel__badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 8px;
+  background: var(--route-tag-bg);
+  color: var(--route-tag-color);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-heading);
+}

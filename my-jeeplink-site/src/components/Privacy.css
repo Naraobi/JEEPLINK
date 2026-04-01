@@ -1,0 +1,223 @@
+/* ── Privacy Page ── */
+.privacy-page {
+  background-color: #f5f4f0;
+  color: #1c1c1c;
+  min-height: 100vh;
+}
+
+/* ── Hero ── */
+.privacy-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px 40px;
+  text-align: center;
+  background-color: #f5f4f0;
+}
+
+.privacy-hero-img {
+  width: 250px;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.privacy-title {
+  font-size:48px;
+  font-weight: 600;
+  color: #111A32;
+  margin: 0 0 14px;
+  letter-spacing: -0.5px;
+}
+
+.privacy-title-accent {
+  color: #1a6fc4;
+}
+
+.privacy-subtitle {
+  max-width: 520px;
+  font-size: 16px;
+  color: #434654;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Body ── */
+.privacy-body {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 8px 24px 72px;
+}
+
+/* ── Sections ── */
+.privacy-section {
+  padding: 36px 0;
+  border-bottom: 1px solid #e2e0db;
+}
+
+.privacy-section:last-child {
+  border-bottom: none;
+}
+
+.privacy-section-title {
+  font-size: 25px;
+  font-weight: 700;
+  color: #1A1C1A;
+  margin: 0 0 16px;
+  letter-spacing: -0.2px;
+}
+
+.privacy-text {
+  font-size: 16px;
+  color: #434654;
+  line-height: 1.75;
+  margin: 0 0 20px;
+}
+
+/* ── 1. Data Collection box ── */  
+.privacy-collection-box {
+  background-color: #C4C5D610;
+  padding: 22px 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.privacy-collection-box .privacy-text {
+  margin-bottom: 20px;
+}
+
+.privacy-data-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px; 
+ 
+
+}
+
+@media (max-width: 580px) {
+  .privacy-data-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.privacy-data-card {
+    padding: 10px 20px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.privacy-data-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.privacy-data-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1A1C1A;
+  margin: 0 0 6px;
+}
+
+.privacy-data-card-text {
+  font-size: 13px;
+  padding: 10px;
+  color: #434654;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── 2. Use of Data checklist ── */
+.privacy-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.privacy-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  color: #1A1C1A;
+  line-height: 1.6;
+}
+
+.privacy-check-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── 3. Security cards ── */
+.privacy-security-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 560px) {
+  .privacy-security-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.privacy-security-card {
+  background: #FFFFFF10;
+  padding: 18px 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.privacy-security-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1A1C1A;
+  margin: 0 0 8px;
+}
+
+.privacy-security-card-text {
+  font-size: 14px;
+  color: #434654;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── 5. Digital Rights cards ── */
+.privacy-rights-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 560px) {
+  .privacy-rights-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.privacy-rights-card {
+  background: #fff;
+  border: 1px solid #e5e3de;
+  border-radius: 10px;
+  padding: 18px 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.privacy-rights-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1A1C1A;
+  margin: 0 0 8px;
+}
+
+.privacy-rights-card-text {
+  font-size: 13px;
+  color: #434654;
+  line-height: 1.65;
+  margin: 0;
+}
